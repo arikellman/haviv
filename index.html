@@ -126,16 +126,24 @@
       </div>
 
       <!-- Search and Filter Bar -->
-      <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-3">
-        <div class="col-span-2 md:col-span-4 relative">
+      <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-2 md:gap-3">
+        <div class="col-span-2 md:col-span-4 lg:col-span-4 relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="searchInput" oninput="render()" placeholder="Search by episode #, title, guest (e.g. 'McGurk', 'Goodman'), or keyword..." class="w-full pl-10 pr-8 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+          <input type="text" id="searchInput" oninput="render()" placeholder="Search episode #, title, guest, show or keyword..." class="w-full pl-10 pr-8 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 bg-slate-800 rounded">ESC</button>
         </div>
 
-        <div class="col-span-2 md:col-span-3">
-          <select id="categorySelect" onchange="render()" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
-            <option value="ALL">All Macro Themes</option>
+        <div class="col-span-1 lg:col-span-2">
+          <select id="sourceSelect" onchange="render()" aria-label="Source" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+            <option value="ALL">All sources</option>
+            <option value="aha">Ask Haviv Anything</option>
+            <option value="elsewhere">Haviv elsewhere</option>
+          </select>
+        </div>
+
+        <div class="col-span-1 lg:col-span-2">
+          <select id="categorySelect" onchange="render()" aria-label="Theme" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+            <option value="ALL">All themes</option>
             <option value="Gaza & War Strategy">Gaza & War Strategy</option>
             <option value="Iran & Regional Axis">Iran & Regional Axis</option>
             <option value="Israeli Politics & Society">Israeli Politics & Society</option>
@@ -145,7 +153,7 @@
           </select>
         </div>
 
-        <div class="col-span-1 md:col-span-2">
+        <div class="col-span-1 lg:col-span-2">
           <select id="lengthSelect" onchange="render()" aria-label="Episode length" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
             <option value="ALL">Any length</option>
             <option value="short">Under 30 min</option>
@@ -154,12 +162,12 @@
           </select>
         </div>
 
-        <div class="col-span-1 md:col-span-3 flex gap-2">
-          <select id="sortSelect" onchange="render()" aria-label="Sort order" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+        <div class="col-span-1 lg:col-span-2 flex gap-2">
+          <select id="sortSelect" onchange="render()" aria-label="Sort order" class="w-full min-w-0 py-2 px-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
             <option value="desc">Newest</option>
             <option value="asc">Oldest</option>
           </select>
-          <button onclick="resetAllFilters()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium border border-slate-700 shrink-0">Reset</button>
+          <button onclick="resetAllFilters()" class="px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium border border-slate-700 shrink-0">Reset</button>
         </div>
       </div>
     </div>
@@ -573,13 +581,14 @@
 
     // ============================================================================
     // CURATED COLLECTIONS
-    // Hand-picked starting points, in suggested listening order. Episode numbers
-    // that are not (yet) in the index are skipped automatically.
+    // Hand-picked starting points, in suggested listening order. Use an episode
+    // number for podcast episodes, or a key in quotes ("yt-..." or "bonus-...")
+    // for bonus episodes and outside appearances. Missing items are skipped.
     // ============================================================================
     const COLLECTIONS = [
       { id: "conflict-basics", title: "Start here: the conflict in context",
         note: "For anyone new to the subject. How Zionism began, who Israeli Jews are, and why two states keep proving so hard.",
-        episodes: [0, 1, 4, 59, 136, 103, 118] },
+        episodes: [0, "yt-fT7uLSLunL0", 1, 4, 59, 136, 103, 118] },
       { id: "october-7", title: "October 7, Hamas and the hostages",
         note: "The roots of the attack, who Hamas is, and the hostages and families who lived through it.",
         episodes: [31, 80, 5, 49, 58, 151, 153] },
@@ -591,7 +600,7 @@
         episodes: [20, 26, 83, 93, 122, 129, 154, 158] },
       { id: "antisemitism", title: "Antisemitism and antizionism, explained",
         note: "Why Jew-hatred keeps returning, where today's antizionism comes from, and how to answer it.",
-        episodes: [52, 138, 64, 61, 37, 82, 123] },
+        episodes: [52, 138, 64, 61, 37, 82, 123, "yt-jF6kYaM-wwM"] },
       { id: "jews-worldwide", title: "Jewish life around the world",
         note: "American, Canadian, British and European Jewry, and why Israeli and diaspora Jews so often talk past each other.",
         episodes: [2, 155, 109, 116, 39, 88, 139] },
@@ -611,17 +620,28 @@
     // scripts/sync-episodes.js): publish date, length in minutes, longer description
     // ============================================================================
     let EPISODE_META = {};
+    let BONUS_EPISODES = [];   // unnumbered bonus items from the podcast feed
+    let PLAYLIST_COLLABS = []; // Haviv's Collabs playlist, synced daily
+    let HAND_PICKED = [];      // appearances.json, overrides playlist items with the same id
+
+    // Loads episode-meta.json and appearances.json; each is optional, and the page
+    // re-renders once both have settled
     function loadEpisodeMeta() {
-      fetch("episode-meta.json", { cache: "no-cache" })
-        .then(res => (res.ok ? res.json() : null))
-        .then(data => {
-          if (data && data.episodes) {
-            EPISODE_META = data.episodes;
-            render();
-          }
-        })
-        .catch(() => {}); // Cards still work without dates and details
+      const getJson = url => fetch(url, { cache: "no-cache" }).then(res => (res.ok ? res.json() : null));
+      Promise.allSettled([getJson("episode-meta.json"), getJson("appearances.json")]).then(([meta, picked]) => {
+        const m = meta.status === "fulfilled" ? meta.value : null;
+        if (m && m.episodes) EPISODE_META = m.episodes;
+        if (m && Array.isArray(m.bonus)) BONUS_EPISODES = m.bonus;
+        if (m && Array.isArray(m.collabs)) PLAYLIST_COLLABS = m.collabs;
+        const p = picked.status === "fulfilled" ? picked.value : null;
+        if (p && Array.isArray(p.appearances)) HAND_PICKED = p.appearances;
+        render();
+      });
     }
+
+    // Source labels used by the Source filter
+    const SOURCE_AHA = "aha";            // numbered and bonus Ask Haviv Anything episodes
+    const SOURCE_ELSEWHERE = "elsewhere"; // Haviv on other shows
 
     function formatDate(iso) {
       if (!iso) return "";
@@ -685,16 +705,54 @@
         });
       });
 
-      // Attach date, length and longer description from episode-meta.json when loaded
-      return Array.from(map.values()).map(e => {
+      // Every item gets a string key (the episode number for numbered episodes,
+      // "bonus-..." or "yt-..." otherwise) used for cards, sharing, tracking and collections.
+      // Attach date, length and longer description from episode-meta.json when loaded.
+      const numbered = Array.from(map.values()).map(e => {
+        const base = { ...e, key: String(e.ep), kind: "episode", source: SOURCE_AHA };
         const meta = EPISODE_META[e.ep];
-        if (!meta) return e;
-        return { ...e, date: meta.date, minutes: meta.minutes, feedLink: meta.link || null, details: meta.details || [] };
+        if (!meta) return base;
+        return { ...base, date: meta.date, minutes: meta.minutes, feedLink: meta.link || null, details: meta.details || [] };
       });
+
+      const bonus = BONUS_EPISODES.map(b => ({
+        key: b.id, kind: "bonus", source: SOURCE_AHA, ep: null,
+        title: b.title, summary: b.summary, tags: b.tags || [], url: null, feedLink: b.link || null,
+        date: b.date, minutes: b.minutes, details: b.details || [],
+        category: inferMacroCategory(b.title, b.tags || [])
+      }));
+
+      // Hand-picked entries win over playlist entries with the same id
+      const appearancesById = new Map(PLAYLIST_COLLABS.map(a => [a.id, a]));
+      HAND_PICKED.forEach(a => appearancesById.set(a.id, a));
+      const elsewhere = [...appearancesById.values()].map(a => ({
+        key: a.id, kind: "appearance", source: SOURCE_ELSEWHERE, ep: null,
+        show: a.show, title: a.title, summary: a.summary, tags: a.tags || [], url: a.url,
+        date: a.date, minutes: a.minutes, details: [],
+        category: a.category || inferMacroCategory(a.title, a.tags || [])
+      }));
+
+      return [...numbered, ...bonus, ...elsewhere];
+    }
+
+    // Newest first by publish date; numbered episodes fall back to their number
+    // (and items without a date sort last) if episode-meta.json failed to load
+    function compareNewestFirst(a, b) {
+      if (a.date && b.date && a.date !== b.date) return b.date.localeCompare(a.date);
+      if (a.date && !b.date) return -1;
+      if (!a.date && b.date) return 1;
+      return (b.ep ?? -1) - (a.ep ?? -1);
+    }
+
+    // Short label for an item, used in share text and the CSV export
+    function itemLabel(item) {
+      if (item.kind === "appearance") return `Haviv on ${item.show}`;
+      if (item.kind === "bonus") return "Ask Haviv Anything bonus episode";
+      return `Episode ${item.ep}`;
     }
 
     function buildLinks(epObj) {
-      const q = encodeURIComponent(`"Ask Haviv Anything" ${epObj.ep} ${epObj.title}`);
+      const q = encodeURIComponent(`"Ask Haviv Anything" ${epObj.ep ?? ""} ${epObj.title}`.replace(/\s+/g, " "));
       const ytUrl = (epObj.url && epObj.url.includes("youtube.com")) ? epObj.url : `https://www.youtube.com/results?search_query=${q}`;
       // Direct link from the index, else the episode page from the RSS feed, else a search
       const primaryUrl = epObj.url || epObj.feedLink || `https://www.google.com/search?q=${q}`;
@@ -704,6 +762,7 @@
 
     // Public link for sharing: never a Patreon-only post, since friends may not be patrons
     function listenLinkFor(item) {
+      if (item.kind === "appearance") return item.url;
       const { ytUrl } = buildLinks(item);
       if (item.url && !item.url.includes("patreon.com")) return item.url;
       if (item.feedLink) return item.feedLink; // public episode page, playable without an account
@@ -711,15 +770,27 @@
     }
 
     function formatEpisodeShareText(item) {
-      return `🎙️ Ask Haviv Anything — Episode ${item.ep}: ${item.title}\n\n"${item.summary}"\n\nListen here: ${listenLinkFor(item)}`;
+      const quote = `"${item.summary}"`;
+      if (item.kind === "appearance") {
+        return `🎙️ Haviv Rettig Gur on ${item.show}: ${item.title}\n\n${quote}\n\nWatch here: ${item.url}`;
+      }
+      if (item.kind === "bonus") {
+        return `🎙️ Ask Haviv Anything (bonus episode): ${item.title}\n\n${quote}\n\nListen here: ${listenLinkFor(item)}`;
+      }
+      return `🎙️ Ask Haviv Anything — Episode ${item.ep}: ${item.title}\n\n${quote}\n\nListen here: ${listenLinkFor(item)}`;
     }
 
     // ============================================================================
     // COLLECTIONS: open, close and share
+    // Collection lists may mix episode numbers (153) and keys ("yt-fT7uLSLunL0")
     // ============================================================================
+    function collectionKeys(collection) {
+      return collection.episodes.map(String);
+    }
+
     function collectionEpisodes(collection) {
-      const byEp = new Map(getAllEpisodes().map(e => [e.ep, e]));
-      return collection.episodes.map(n => byEp.get(n)).filter(Boolean);
+      const byKey = new Map(getAllEpisodes().map(e => [e.key, e]));
+      return collectionKeys(collection).map(k => byKey.get(k)).filter(Boolean);
     }
 
     function setCollection(id) {
@@ -729,6 +800,7 @@
         // A collection is a fresh starting point, so clear other filters
         document.getElementById("searchInput").value = "";
         document.getElementById("categorySelect").value = "ALL";
+        document.getElementById("sourceSelect").value = "ALL";
         document.getElementById("lengthSelect").value = "ALL";
         activeTag = null;
         track("collection_open");
@@ -741,7 +813,7 @@
     function formatCollectionShareText(collection) {
       const lines = collectionEpisodes(collection).map((item, i) => {
         const length = item.minutes ? ` (${formatLength(item.minutes)})` : "";
-        return `${i + 1}. Episode ${item.ep}: ${item.title}${length}\n${listenLinkFor(item)}`;
+        return `${i + 1}. ${itemLabel(item)}: ${item.title}${length}\n${listenLinkFor(item)}`;
       });
       return `🎙️ Ask Haviv Anything: ${collection.title}\n${collection.note}\n\n${lines.join("\n\n")}`;
     }
@@ -769,11 +841,11 @@
     }
 
     function renderCollections() {
-      const allEps = new Set(getAllEpisodes().map(e => e.ep));
+      const allKeys = new Set(getAllEpisodes().map(e => e.key));
       const list = document.getElementById("collectionsList");
       const scrollPos = list.scrollLeft; // re-rendering would otherwise jump the row back to the start
       list.innerHTML = COLLECTIONS.map(c => {
-        const count = c.episodes.filter(n => allEps.has(n)).length;
+        const count = collectionKeys(c).filter(k => allKeys.has(k)).length;
         const isActive = activeCollection === c.id;
         const cls = isActive
           ? "bg-amber-500/15 border-amber-400 ring-1 ring-amber-400/60"
@@ -795,22 +867,23 @@
       }
     }
 
-    function copyEpisodeToShare(epNum) {
-      const item = getAllEpisodes().find(x => x.ep === Number(epNum));
+    // key: an episode number or an item key such as "yt-fT7uLSLunL0"
+    function copyEpisodeToShare(key) {
+      const item = getAllEpisodes().find(x => x.key === String(key));
       if (!item) return;
       const shareText = formatEpisodeShareText(item);
-      track("share_copy");
-      tagSession("shared_episodes", item.ep);
+      track(item.kind === "appearance" ? "share_copy_elsewhere" : "share_copy");
+      tagSession("shared_episodes", item.key);
       navigator.clipboard.writeText(shareText);
-      showToast(`Copied Ep ${item.ep} recommendation to clipboard! Ready to paste into WhatsApp, SMS, or Email.`);
+      showToast(`Copied "${item.title}" to share. Ready to paste into WhatsApp, SMS or email.`);
     }
 
-    function shareEpisodeWhatsApp(epNum) {
-      const item = getAllEpisodes().find(x => x.ep === Number(epNum));
+    function shareEpisodeWhatsApp(key) {
+      const item = getAllEpisodes().find(x => x.key === String(key));
       if (!item) return;
       const shareText = formatEpisodeShareText(item);
-      track("share_whatsapp");
-      tagSession("shared_episodes", item.ep);
+      track(item.kind === "appearance" ? "share_whatsapp_elsewhere" : "share_whatsapp");
+      tagSession("shared_episodes", item.key);
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener");
     }
 
@@ -829,8 +902,8 @@
         const cls = isSelected
           ? "bg-amber-500 text-slate-950 font-bold border-amber-400"
           : "bg-slate-800/90 hover:bg-slate-700 text-slate-300 border-slate-700";
-        return `<button onclick="setTagFilter('${tag.replace(/'/g, "\\'")}')" class="tag-pill px-2.5 py-1 rounded-full text-xs border ${cls}">
-          ${tag} <span class="opacity-70 ml-0.5">(${count})</span>
+        return `<button onclick="setTagFilter('${escapeHtml(tag.replace(/\\/g, "\\\\").replace(/'/g, "\\'"))}')" class="tag-pill px-2.5 py-1 rounded-full text-xs border ${cls}">
+          ${escapeHtml(tag)} <span class="opacity-70 ml-0.5">(${count})</span>
         </button>`;
       }).join("");
 
@@ -860,6 +933,7 @@
     function resetAllFilters() {
       document.getElementById("searchInput").value = "";
       document.getElementById("categorySelect").value = "ALL";
+      document.getElementById("sourceSelect").value = "ALL";
       document.getElementById("lengthSelect").value = "ALL";
       document.getElementById("sortSelect").value = "desc";
       activeTag = null;
@@ -877,29 +951,32 @@
       clearBtn.classList.toggle("hidden", !query);
 
       const cat = document.getElementById("categorySelect").value;
+      const src = document.getElementById("sourceSelect").value;
       const len = document.getElementById("lengthSelect").value;
       const sortDir = document.getElementById("sortSelect").value;
       const collection = COLLECTIONS.find(c => c.id === activeCollection);
+      const keys = collection ? collectionKeys(collection) : null;
 
       const filtered = allEpisodes.filter(item => {
-        if (collection && !collection.episodes.includes(item.ep)) return false;
+        if (keys && !keys.includes(item.key)) return false;
+        if (src !== "ALL" && item.source !== src) return false;
         if (cat !== "ALL" && item.category !== cat) return false;
         if (len !== "ALL" && lengthBucket(item.minutes) !== len) return false;
         if (activeTag && !item.tags.some(t => t.toLowerCase() === activeTag.toLowerCase())) return false;
         if (query) {
-          // Also searches the longer episode descriptions, not just titles and tags
+          // Also searches the longer episode descriptions and the show name, not just titles and tags
           const details = (item.details || []).join(" ");
-          const hay = `${item.ep} ${item.title} ${item.summary} ${item.tags.join(" ")} ${item.category} ${details}`.toLowerCase();
+          const hay = `${item.ep ?? ""} ${item.show || ""} ${item.title} ${item.summary} ${item.tags.join(" ")} ${item.category} ${details}`.toLowerCase();
           return hay.includes(query);
         }
         return true;
       });
 
-      // Collections keep their suggested listening order; everything else sorts by number
-      if (collection) {
-        filtered.sort((a, b) => collection.episodes.indexOf(a.ep) - collection.episodes.indexOf(b.ep));
+      // Collections keep their suggested listening order; everything else sorts by date
+      if (keys) {
+        filtered.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
       } else {
-        filtered.sort((a, b) => sortDir === "desc" ? b.ep - a.ep : a.ep - b.ep);
+        filtered.sort((a, b) => sortDir === "desc" ? compareNewestFirst(a, b) : compareNewestFirst(b, a));
       }
 
       document.getElementById("visibleCount").textContent = filtered.length;
@@ -930,28 +1007,39 @@
         // Only offer "More" when the description adds real detail beyond the summary
         const details = item.details || [];
         const hasDetails = details.join(" ").length > 160;
-        const position = collection ? collection.episodes.indexOf(item.ep) + 1 : 0;
+        const position = keys ? keys.indexOf(item.key) + 1 : 0;
+        const isElsewhere = item.kind === "appearance";
+
+        // First badge: episode number, Bonus, or the other show's name
+        const idBadge = isElsewhere
+          ? `<span class="px-2.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs font-bold">${escapeHtml(item.show)}</span>`
+          : item.kind === "bonus"
+            ? `<span class="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase">Bonus</span>`
+            : `<span class="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">EP ${item.ep}</span>`;
+        // Outside appearances link straight to the video; podcast episodes keep their three links
+        const titleUrl = isElsewhere ? item.url : primaryUrl;
 
         return `
-        <article data-ep="${item.ep}" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition shadow-sm">
+        <article data-key="${escapeHtml(item.key)}" data-kind="${item.kind}" class="bg-slate-900/80 hover:bg-slate-900 border ${isElsewhere ? "border-sky-900/60 hover:border-sky-700/60" : "border-slate-800 hover:border-slate-700"} rounded-xl p-5 flex flex-col justify-between transition shadow-sm">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-2">
-                ${position ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-bold">${position} of ${collection.episodes.length}</span>` : ``}
-                <span class="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">EP ${item.ep}</span>
+                ${position ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-bold">${position} of ${keys.length}</span>` : ``}
+                ${idBadge}
                 <span class="px-2.5 py-0.5 rounded border text-xs font-medium ${badgeColor}">${item.category}</span>
                 ${item.isCustom ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase">New</span>` : ``}
               </div>
               ${metaLine ? `<span class="text-xs text-slate-500 whitespace-nowrap">${metaLine}</span>` : ``}
             </div>
 
+            ${isElsewhere ? `<p class="text-[11px] font-semibold uppercase tracking-wider text-sky-400/80 mb-1">Haviv on another show</p>` : ``}
             <h2 class="text-base sm:text-lg font-bold text-white leading-snug mb-2">
-              <a href="${primaryUrl}" data-link="title" target="_blank" rel="noopener" class="hover:text-amber-400 transition">
-                ${item.title}
+              <a href="${escapeHtml(titleUrl)}" data-link="title" target="_blank" rel="noopener" class="hover:text-amber-400 transition">
+                ${escapeHtml(item.title)}
               </a>
             </h2>
 
-            <p class="text-sm text-slate-300 leading-relaxed ${hasDetails ? "mb-2" : "mb-4"}">${item.summary}</p>
+            <p class="text-sm text-slate-300 leading-relaxed ${hasDetails ? "mb-2" : "mb-4"}">${escapeHtml(item.summary)}</p>
 
             ${hasDetails ? `
             <details class="episode-details mb-4 group">
@@ -968,9 +1056,16 @@
 
           <div>
             <div class="flex flex-wrap gap-1.5 mb-3.5">
-              ${item.tags.map(t => `<button onclick="setTagFilter('${t.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-amber-300 border border-slate-800 text-xs transition">#${t}</button>`).join("")}
+              ${item.tags.map(t => `<button onclick="setTagFilter('${escapeHtml(t.replace(/\\/g, "\\\\").replace(/'/g, "\\'"))}')" class="px-2 py-0.5 rounded bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-amber-300 border border-slate-800 text-xs transition">#${escapeHtml(t)}</button>`).join("")}
             </div>
 
+            ${isElsewhere ? `
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Watch:</span>
+              <a href="${escapeHtml(item.url)}" data-link="elsewhere" target="_blank" rel="noopener" class="font-medium text-rose-400 hover:text-rose-300 flex items-center gap-1">
+                <span>Watch on YouTube</span> &nearr;
+              </a>
+            </div>` : `
             <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
               <span class="text-slate-500">Listen / Open:</span>
               <div class="flex items-center gap-3 font-medium">
@@ -984,11 +1079,11 @@
                   <span>Episode Link</span> &nearr;
                 </a>
               </div>
-            </div>
+            </div>`}
 
             <div class="mt-3 flex items-center gap-2 text-xs">
-              <button onclick="copyEpisodeToShare(${item.ep})" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium transition">Copy to Share</button>
-              <button onclick="shareEpisodeWhatsApp(${item.ep})" class="flex-1 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-medium transition">WhatsApp</button>
+              <button onclick="copyEpisodeToShare('${escapeHtml(item.key)}')" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium transition">Copy to Share</button>
+              <button onclick="shareEpisodeWhatsApp('${escapeHtml(item.key)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-medium transition">WhatsApp</button>
             </div>
           </div>
         </article>`;
@@ -1089,25 +1184,31 @@
     // Export full archive to CSV
     function exportCSV() {
       track("csv_export");
-      const rows = [["Episode", "Title", "Category", "Summary", "Keywords", "Link"]];
-      getAllEpisodes().sort((a, b) => b.ep - a.ep).forEach(ep => {
-        const { primaryUrl } = buildLinks(ep);
+      const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Episode", "Source", "Date", "Minutes", "Title", "Category", "Summary", "Keywords", "Link"].map(cell)];
+      getAllEpisodes().sort(compareNewestFirst).forEach(item => {
         rows.push([
-          ep.ep,
-          `"${ep.title.replace(/"/g, '""')}"`,
-          `"${ep.category}"`,
-          `"${ep.summary.replace(/"/g, '""')}"`,
-          `"${ep.tags.join(", ")}"`,
-          `"${primaryUrl}"`
-        ]);
+          item.ep ?? "",
+          item.kind === "appearance" ? item.show : item.kind === "bonus" ? "Ask Haviv Anything (bonus)" : "Ask Haviv Anything",
+          item.date || "",
+          item.minutes || "",
+          item.title,
+          item.category,
+          item.summary,
+          item.tags.join(", "),
+          listenLinkFor(item)
+        ].map(cell));
       });
-      const csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+      // A Blob download keeps characters like "#" that a data: URL would cut off;
+      // the byte-order mark makes Excel read the accents and Hebrew correctly
+      const blob = new Blob(["﻿" + rows.map(r => r.join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
       const link = document.createElement("a");
-      link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "ask_haviv_anything_index.csv");
+      link.href = URL.createObjectURL(blob);
+      link.download = "ask_haviv_anything_index.csv";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }
 
     // Keyboard shortcut: ESC clears search
@@ -1125,9 +1226,9 @@
     document.getElementById("episodesGrid").addEventListener("click", e => {
       const link = e.target.closest("a[data-link]");
       if (!link) return;
-      const card = link.closest("article[data-ep]");
+      const card = link.closest("article[data-key]");
       track(`listen_${link.dataset.link}`);
-      if (card) tagSession("listened_episodes", card.dataset.ep);
+      if (card) tagSession(card.dataset.kind === "appearance" ? "watched_elsewhere" : "listened_episodes", card.dataset.key);
     });
 
     // Search: record the term once the visitor pauses typing for 1.5 seconds
@@ -1152,6 +1253,11 @@
       track(`sort_${e.target.value}`);
     });
 
+    document.getElementById("sourceSelect").addEventListener("change", e => {
+      if (e.target.value === "ALL") return;
+      track(`source_${e.target.value}`);
+    });
+
     document.getElementById("lengthSelect").addEventListener("change", e => {
       if (e.target.value === "ALL") return;
       track(`length_${e.target.value}`);
@@ -1160,9 +1266,9 @@
     // "More about this episode" opened (toggle does not bubble, so listen in capture phase)
     document.getElementById("episodesGrid").addEventListener("toggle", e => {
       if (!e.target.open || !e.target.classList.contains("episode-details")) return;
-      const card = e.target.closest("article[data-ep]");
+      const card = e.target.closest("article[data-key]");
       track("details_open");
-      if (card) tagSession("details_opened", card.dataset.ep);
+      if (card) tagSession("details_opened", card.dataset.key);
     }, true);
 
     // Initial load: render immediately, then again once dates and details arrive

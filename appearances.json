@@ -1,0 +1,258 @@
+{
+ "_readme": "Hand-picked appearances by Haviv on other shows. New videos in the channel's Collabs playlist are added automatically every day (see episode-meta.json, 'collabs'); an entry here with the same id overrides the automatic one, so use this file to fix a weak summary or add older appearances. Fields: id (yt- plus the YouTube video id), show, title, date (YYYY-MM-DD), minutes, url, summary (1-2 sentences, your own words), tags (up to 4), category (one of the six category names in the site's theme filter). Order does not matter; the site sorts by date.",
+ "appearances": [
+  {
+   "id": "yt-Nci7PYK1nF0",
+   "show": "The Times of Israel",
+   "title": "A Mandatory Listen: Is the IDF justified in picking off Hamas terrorists?",
+   "date": "2026-09-23",
+   "minutes": 58,
+   "url": "https://www.youtube.com/watch?v=Nci7PYK1nF0",
+   "summary": "On The Times of Israel's weekly podcast A Mandatory Listen, deputy editor Amanda Borschel-Dan asks Haviv whether the IDF is justified in picking off Hamas terrorists.",
+   "tags": ["Amanda Borschel-Dan", "Hamas", "IDF", "Military Ethics"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-aYvynGcP9eM",
+   "show": "Winston Marshall",
+   "title": "Is this the calm before a much bigger war?",
+   "date": "2026-06-20",
+   "minutes": 58,
+   "url": "https://www.youtube.com/watch?v=aYvynGcP9eM",
+   "summary": "Winston Marshall and Haviv on President Trump's Iran peace deal, the future of the Middle East and whether the West has missed its best chance to defeat the Iranian regime.",
+   "tags": ["Winston Marshall", "Iran", "Trump Iran Policy"],
+   "category": "Iran & Regional Axis"
+  },
+  {
+   "id": "yt-AwSXWxXchN4",
+   "show": "Winston Marshall",
+   "title": "The Secret Plan Behind Trump's Iran War",
+   "date": "2026-03-07",
+   "minutes": 67,
+   "url": "https://www.youtube.com/watch?v=AwSXWxXchN4",
+   "summary": "Winston Marshall and Haviv on the deeper forces behind the Iran war, the growing confrontation between the United States and China, and shifting alliances across the Middle East.",
+   "tags": ["Winston Marshall", "Iran War", "China"],
+   "category": "Iran & Regional Axis"
+  },
+  {
+   "id": "yt-w_SxN1tP5c8",
+   "show": "FDD",
+   "title": "The Iran ceasefire fallacy",
+   "date": "2026-06-15",
+   "minutes": 27,
+   "url": "https://www.youtube.com/watch?v=w_SxN1tP5c8",
+   "summary": "FDD executive director Jon Schanzer gives a situation update, then talks with Haviv about the Iran ceasefire.",
+   "tags": ["Jonathan Schanzer", "Iran", "Ceasefire"],
+   "category": "Iran & Regional Axis"
+  },
+  {
+   "id": "yt-fT7uLSLunL0",
+   "show": "EconTalk",
+   "title": "An Extraordinary Introduction to the Birth of Israel and the Arab-Israeli Conflict",
+   "date": "2023-12-18",
+   "minutes": 101,
+   "url": "https://www.youtube.com/watch?v=fT7uLSLunL0",
+   "summary": "A sweeping introduction for newcomers with Russ Roberts: how European Jew-hatred gave rise to Zionism and the state of Israel, and why the Israeli and Palestinian experiences of the same history are so hard to reconcile.",
+   "tags": ["Russ Roberts", "Zionism", "Israeli History", "Arab-Israeli Conflict"],
+   "category": "Jewish History & Philosophy"
+  },
+  {
+   "id": "yt-9aFbNJALXBw",
+   "show": "EconTalk",
+   "title": "Terrorism, Israel, and Dreams of Peace",
+   "date": "2024-11-18",
+   "minutes": 125,
+   "url": "https://www.youtube.com/watch?v=9aFbNJALXBw",
+   "summary": "Russ Roberts and Haviv trace 30 years of Israeli political and military history to explain why the Israeli public moved right on the Palestinian question, ending with the differences between American and Israeli Jews.",
+   "tags": ["Russ Roberts", "Peace Process", "Israeli Politics", "Terrorism"],
+   "category": "Israeli Politics & Society"
+  },
+  {
+   "id": "yt-QlK2mfYYm4U",
+   "show": "Shalem College lecture",
+   "title": "The Great Misinterpretation: How Palestinians View Israel",
+   "date": "2024-03-14",
+   "minutes": 104,
+   "url": "https://www.youtube.com/watch?v=QlK2mfYYm4U",
+   "summary": "A lecture delivered in January 2024 to North American college students in Jerusalem on how Palestinians see Israel, and what outsiders get wrong about it.",
+   "tags": ["Palestinian Politics", "Israeli-Palestinian Conflict", "Lecture"],
+   "category": "Jewish History & Philosophy"
+  },
+  {
+   "id": "yt-yKoUC0m1U9E",
+   "show": "Shalem College lecture",
+   "title": "Israelis: The Jews Who Lived Through History",
+   "date": "2024-02-19",
+   "minutes": 61,
+   "url": "https://www.youtube.com/watch?v=yKoUC0m1U9E",
+   "summary": "A lecture delivered in January 2024 to North American college students in Jerusalem about who Israeli Jews are and the history that shaped them.",
+   "tags": ["Israeli Identity", "Jewish History", "Lecture"],
+   "category": "Jewish History & Philosophy"
+  },
+  {
+   "id": "yt-7Pj9-YG_vXY",
+   "show": "Making Sense with Sam Harris",
+   "title": "Zionism & Jihadism (Making Sense #422)",
+   "date": "2025-06-19",
+   "minutes": 135,
+   "url": "https://www.youtube.com/watch?v=7Pj9-YG_vXY",
+   "summary": "Recorded during the June 2025 war with Iran: Iran's nuclear program and America's role, the history of Zionism, Islam and jihadism, the Israeli far right and the hostages in Gaza.",
+   "tags": ["Sam Harris", "Iran", "Jihadism", "Zionism"],
+   "category": "Iran & Regional Axis"
+  },
+  {
+   "id": "yt-4Ds6ZxVsY6s",
+   "show": "Unpacking Israeli History",
+   "title": "What is Zionism?",
+   "date": "2024-11-13",
+   "minutes": 102,
+   "url": "https://www.youtube.com/watch?v=4Ds6ZxVsY6s",
+   "summary": "Noam Weissman and Haviv walk through Zionism's past, present and future, from the Uganda Plan and the different streams of Zionism to whether the movement has met its goals.",
+   "tags": ["Noam Weissman", "Zionism", "Jewish History"],
+   "category": "Jewish History & Philosophy"
+  },
+  {
+   "id": "yt-VN1-rMpTnJU",
+   "show": "18Forty",
+   "title": "Haviv Rettig Gur Answers 18 Questions on Hamas, Western Media, and Netanyahu",
+   "date": "2024-09-19",
+   "minutes": 83,
+   "url": "https://www.youtube.com/watch?v=VN1-rMpTnJU",
+   "summary": "Eighteen questions on Israel's leadership, Hamas and Western media coverage, and why, in Haviv's view, Gaza cannot recover until Hamas is gone.",
+   "tags": ["Hamas", "Media Bias", "Benjamin Netanyahu"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt--jnfMOSqGkg",
+   "show": "Comedy Cellar USA",
+   "title": "Haviv Rettig Gur on the Gaza War, American Jews, Islam, Hopes for Peace (with Coleman Hughes)",
+   "date": "2024-07-08",
+   "minutes": 86,
+   "url": "https://www.youtube.com/watch?v=-jnfMOSqGkg",
+   "summary": "A freewheeling conversation with Coleman Hughes: did Netanyahu prop up Hamas, will peaceful Islam prevail, and why do American Jews know so little of their own history?",
+   "tags": ["Coleman Hughes", "Gaza War", "American Jewry", "Islam"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-jF6kYaM-wwM",
+   "show": "The Free Press",
+   "title": "Coleman Hughes & Haviv Rettig Gur on the New Antisemitism",
+   "date": "2026-05-13",
+   "minutes": 68,
+   "url": "https://www.youtube.com/watch?v=jF6kYaM-wwM",
+   "summary": "Coleman Hughes and Haviv on the wave of antisemitism since October 7 and what future there is for Jewish life in the West.",
+   "tags": ["Coleman Hughes", "Antisemitism", "Jewish Diaspora"],
+   "category": "Antisemitism & Diaspora"
+  },
+  {
+   "id": "yt-YVc7PsRr6dY",
+   "show": "The Free Press",
+   "title": "Haviv Rettig Gur: The Gathering Storm",
+   "date": "2024-03-21",
+   "minutes": 70,
+   "url": "https://www.youtube.com/watch?v=YVc7PsRr6dY",
+   "summary": "Bari Weiss and Haviv in Israel on the country's uncertain future, what it means for Palestinians, how the war reflects wider battles within Islam, and why Americans are living inside history.",
+   "tags": ["Bari Weiss", "Gaza War", "Islam"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-YgeShIGiI5o",
+   "show": "Josh Szeps",
+   "title": "Why don't Palestinians have a state?",
+   "date": "2026-06-25",
+   "minutes": 105,
+   "url": "https://www.youtube.com/watch?v=YgeShIGiI5o",
+   "summary": "Haviv tells the story of Palestinian resistance, from Arab nationalism and Algerian anti-colonialism to Maoism and Islamism, to explain why Palestinian statehood has never come about.",
+   "tags": ["Josh Szeps", "Palestinian Statehood", "Arab Nationalism", "Two-State Solution"],
+   "category": "Jewish History & Philosophy"
+  },
+  {
+   "id": "yt-chuJEHv6LQU",
+   "show": "The Breakfast Club",
+   "title": "Haviv Rettig Gur Talks Israel–Hamas, Benjamin Netanyahu, Political Views & Criticism, Protests",
+   "date": "2026-10-20",
+   "minutes": 99,
+   "url": "https://www.youtube.com/watch?v=chuJEHv6LQU",
+   "summary": "A long conversation on the Breakfast Club radio show about the Israel-Hamas war, Netanyahu, Haviv's own political views, criticism of Israel and the protests.",
+   "tags": ["Breakfast Club", "Gaza War", "Benjamin Netanyahu"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-8ru5wM6kPEE",
+   "show": "The Free Press",
+   "title": "Will Israel Ditch Netanyahu?",
+   "date": "2026-10-13",
+   "minutes": 69,
+   "url": "https://www.youtube.com/watch?v=8ru5wM6kPEE",
+   "summary": "Ahead of Israel's 2026 election, how the judicial reform fight and October 7 reshaped Israeli politics, and whether voters were ready to move on from Netanyahu.",
+   "tags": ["2026 Elections", "Benjamin Netanyahu", "Judicial Reform"],
+   "category": "Israeli Politics & Society"
+  },
+  {
+   "id": "yt-E5iQdD8eTfg",
+   "show": "School of War",
+   "title": "What Israel's Election Is Really About",
+   "date": "2026-10-27",
+   "minutes": 86,
+   "url": "https://www.youtube.com/watch?v=E5iQdD8eTfg",
+   "summary": "In Jerusalem with Aaron MacLean, Haviv explains the history behind the election's deepest divisions, from Zionism as a rescue project to the military service that shapes Israel's leaders.",
+   "tags": ["Aaron MacLean", "2026 Elections", "Zionism", "Israeli Society"],
+   "category": "Israeli Politics & Society"
+  },
+  {
+   "id": "yt-rZ1hgulOMFY",
+   "show": "The Brink",
+   "title": "The battle for the soul of Israel… and Britain",
+   "date": "2026-11-03",
+   "minutes": 67,
+   "url": "https://www.youtube.com/watch?v=rZ1hgulOMFY",
+   "summary": "A live joint episode in Jerusalem on the fallout from Israel's election, the religious-secular divide, Israel's Arab minority and its isolation abroad, before Haviv turns the questions on Britain.",
+   "tags": ["2026 Elections", "Religion and State", "Arab Israelis", "United Kingdom"],
+   "category": "Israeli Politics & Society"
+  },
+  {
+   "id": "yt-IciipDk8Ths",
+   "show": "Call Me Back with Dan Senor",
+   "title": "The Future of Gaza",
+   "date": "2024-11-13",
+   "minutes": 52,
+   "url": "https://www.youtube.com/watch?v=IciipDk8Ths",
+   "summary": "With attention on the northern front, Dan Senor and Haviv ask what would count as the end of the Gaza war, where hostage talks stand and what a longer-term Israeli presence in Gaza could look like.",
+   "tags": ["Dan Senor", "Post-War Gaza", "Hostage Negotiations"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-Xz1jOmQXhzA",
+   "show": "Call Me Back with Dan Senor",
+   "title": "Israel's Sophie's Choice",
+   "date": "2024-05-07",
+   "minutes": 71,
+   "url": "https://www.youtube.com/watch?v=Xz1jOmQXhzA",
+   "summary": "The choice Israel faced in May 2024: launch the Rafah operation, or pause the fighting for a hostage deal that would also free large numbers of Palestinian prisoners.",
+   "tags": ["Dan Senor", "Rafah", "Hostage Negotiations"],
+   "category": "Gaza & War Strategy"
+  },
+  {
+   "id": "yt-t6Zisl4_VpU",
+   "show": "The Moynihan Report",
+   "title": "Haviv Rettig Gur on Israel, Iran, and Zohran",
+   "date": "2025-06-24",
+   "minutes": 64,
+   "url": "https://www.youtube.com/watch?v=t6Zisl4_VpU",
+   "summary": "Michael Moynihan and Haviv on the fragile Israel-Iran ceasefire, what Hamas did while the world watched Iran, Western media and New York's mayoral primary.",
+   "tags": ["Michael Moynihan", "Iran", "Zohran Mamdani", "Media Bias"],
+   "category": "Iran & Regional Axis"
+  },
+  {
+   "id": "yt-6tSIFVfDr6w",
+   "show": "The Gist",
+   "title": "Inside Israel's War Strategy and Hamas's Endgame",
+   "date": "2025-07-15",
+   "minutes": 61,
+   "url": "https://www.youtube.com/watch?v=6tSIFVfDr6w",
+   "summary": "Mike Pesca and Haviv on the next phase of the Gaza war, the ideological roots of Hamas's mission, settler violence in the West Bank and the difficulty of getting food safely to Gazans.",
+   "tags": ["Mike Pesca", "Hamas Ideology", "Gaza Aid", "West Bank"],
+   "category": "Gaza & War Strategy"
+  }
+ ]
+}
