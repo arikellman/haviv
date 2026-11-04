@@ -51,6 +51,7 @@
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
     .tag-pill { transition: all 0.15s ease-in-out; }
     .tag-pill:hover { transform: translateY(-1px); }
+    .episode-details > summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
@@ -93,7 +94,8 @@
   </div>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 shadow-lg">
+  <!-- Sticky on tablet and desktop only; on phones it would cover most of the screen -->
+  <header class="md:sticky md:top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
@@ -124,14 +126,14 @@
       </div>
 
       <!-- Search and Filter Bar -->
-      <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div class="md:col-span-6 relative">
+      <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-3">
+        <div class="col-span-2 md:col-span-4 relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           <input type="text" id="searchInput" oninput="render()" placeholder="Search by episode #, title, guest (e.g. 'McGurk', 'Goodman'), or keyword..." class="w-full pl-10 pr-8 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 bg-slate-800 rounded">ESC</button>
         </div>
 
-        <div class="md:col-span-3">
+        <div class="col-span-2 md:col-span-3">
           <select id="categorySelect" onchange="render()" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
             <option value="ALL">All Macro Themes</option>
             <option value="Gaza & War Strategy">Gaza & War Strategy</option>
@@ -143,10 +145,19 @@
           </select>
         </div>
 
-        <div class="md:col-span-3 flex gap-2">
-          <select id="sortSelect" onchange="render()" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
-            <option value="desc">Newest First (#153 → #0)</option>
-            <option value="asc">Oldest First (#0 → #153)</option>
+        <div class="col-span-1 md:col-span-2">
+          <select id="lengthSelect" onchange="render()" aria-label="Episode length" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+            <option value="ALL">Any length</option>
+            <option value="short">Under 30 min</option>
+            <option value="medium">30 to 60 min</option>
+            <option value="long">Over an hour</option>
+          </select>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 flex gap-2">
+          <select id="sortSelect" onchange="render()" aria-label="Sort order" class="w-full py-2 px-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+            <option value="desc">Newest</option>
+            <option value="asc">Oldest</option>
           </select>
           <button onclick="resetAllFilters()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium border border-slate-700 shrink-0">Reset</button>
         </div>
@@ -160,6 +171,39 @@
     <div id="statusToast" class="hidden fixed bottom-5 right-5 z-50 max-w-md p-3.5 rounded-xl bg-emerald-950 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm shadow-2xl flex items-center justify-between gap-3">
       <span id="statusToastMsg" class="font-medium"></span>
       <button onclick="document.getElementById('statusToast').classList.add('hidden')" class="text-xs underline text-emerald-400 shrink-0">Dismiss</button>
+    </div>
+
+    <!-- Curated Collections -->
+    <section class="mb-6" aria-labelledby="collectionsHeading">
+      <div class="flex items-center justify-between gap-3 mb-2.5">
+        <div>
+          <h2 id="collectionsHeading" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Curated collections</h2>
+          <span class="text-[11px] text-slate-500">Hand-picked starting points you can share as a set</span>
+        </div>
+        <!-- Arrows for mouse users; phones swipe -->
+        <div class="hidden sm:flex gap-1.5 shrink-0">
+          <button onclick="scrollCollections(-1)" aria-label="Previous collections" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">&lsaquo;</button>
+          <button onclick="scrollCollections(1)" aria-label="More collections" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">&rsaquo;</button>
+        </div>
+      </div>
+      <!-- One scrolling row so the episodes stay near the top of the page -->
+      <div id="collectionsList" class="flex gap-3 overflow-x-auto snap-x scroll-smooth scroll-px-4 sm:scroll-px-0 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
+    </section>
+
+    <!-- Active Collection Banner -->
+    <div id="collectionBanner" class="hidden mb-6 scroll-mt-4 md:scroll-mt-56 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Collection, in suggested order</span>
+          <h3 id="collectionBannerTitle" class="text-base font-bold text-white mt-0.5"></h3>
+          <p id="collectionBannerNote" class="text-sm text-slate-300 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="copyCollectionToShare()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">Copy collection</button>
+          <button onclick="shareCollectionWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-medium transition">WhatsApp collection</button>
+          <button onclick="setCollection(null)" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs underline">Show all episodes</button>
+        </div>
+      </div>
     </div>
 
     <!-- Popular Topic Cloud -->
@@ -358,14 +402,14 @@
     });
 
     // ============================================================================
-    // MASTER EPISODE DATABASE (Episodes 0 to 153)
+    // MASTER EPISODE DATABASE (numbered episodes; new ones are added daily by scripts/sync-episodes.js)
     // ============================================================================
     const RAW_EPISODES = [
-      [158,"How do you defeat Iran's proxy armies? With Elizabeth Tsurkov","A note from Haviv to our viewers: Please excuse the video troubles. Elizabeth’s connectivity was limited for the first half hour or so of the conversation.",["Iran"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/158-How-do-you-defeat-Irans-proxy-armies--With-Elizabeth-Tsurkov-e3rln2u"],
-      [157,"Netanyahu was beatable. What happened?","Find our awesome new shirts, mugs and hats at https://shop.askhavivanything.com. His opponents mobilized their voters and delivered huge increases in turnout.",["Benjamin Netanyahu"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/157-Netanyahu-was-beatable--What-happened-e3rh9da"],
-      [156,"Go vote. It isn't optional","Find our awesome new mug and hat at https://shop.askhavivanything.com. Even if you hate every option on the ballot today, staying home is a vote for the factions you dislike most.",["Israeli History & Politics"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/156-Go-vote--It-isnt-optional-e3r5uoe"],
-      [155,"American and Israeli Jews don’t understand each other, with Ed Rettig","Find our awesome new mug and hat at https://shop.askhavivanything.com. American and Israeli Jews make up nearly 90% of world Jewry, yet when they talk to each other, they more often than not talk past each other.",["Ed Rettig","US-Israel Relations"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/155-American-and-Israeli-Jews-dont-understand-each-other--with-Ed-Rettig-e3qomg5"],
-      [154,"How Israel broke pan-Arabism, and what that means for Iran, with Dan Schueftan","Find our awesome new mug and hat at https://shop.askhavivanything.com. In the 1950s and 60s, Gamal Abdel Nasser promised the Arab world that unity would erase the humiliation of 1948 and ultimately destroy Israel.",["Dan Schueftan","Iran"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/154-How-Israel-broke-pan-Arabism--and-what-that-means-for-Iran--with-Dan-Schueftan-e3qhlql"],
+      [158,"How do you defeat Iran's proxy armies? With Elizabeth Tsurkov","Analyst Elizabeth Tsurkov, who survived 903 days as a hostage of an Iranian-backed militia in Iraq, explains what holds Iran’s regional axis together and why military force alone has not broken it.",["Elizabeth Tsurkov","Iran Proxies","Iraqi Militias","Syria"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/158-How-do-you-defeat-Irans-proxy-armies--With-Elizabeth-Tsurkov-e3rln2u"],
+      [157,"Netanyahu was beatable. What happened?","Breaks down Israel’s election results: why Netanyahu was beatable, how his opponents drove up turnout, and why neither bloc secured a governing majority.",["Benjamin Netanyahu","2026 Elections","Voter Turnout","Coalition Math"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/157-Netanyahu-was-beatable--What-happened-e3rh9da"],
+      [156,"Go vote. It isn't optional","An election-day appeal arguing that staying home is a vote for the factions you dislike most, rooted in Ben-Gurion’s founding principle of mamlachtiut (civic statehood).",["2026 Elections","Civic Duty","David Ben-Gurion","Mamlachtiut"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/156-Go-vote--It-isnt-optional-e3r5uoe"],
+      [155,"American and Israeli Jews don’t understand each other, with Ed Rettig","Haviv and his father, Rabbi Dr. Ed Rettig, explore the six hidden fault lines that make American and Israeli Jews talk past each other, from religion of choice versus religion of fate to secular Jewish survival.",["Ed Rettig","American Jewry","Israeli Identity","Jewish Peoplehood"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/155-American-and-Israeli-Jews-dont-understand-each-other--with-Ed-Rettig-e3qomg5"],
+      [154,"How Israel broke pan-Arabism, and what that means for Iran, with Dan Schueftan","Dan Schueftan traces how Sadat replaced Nasser’s pan-Arab dream with Egyptian national interest, and what that blueprint means for breaking Iran’s ring of fire today.",["Dan Schueftan","Pan-Arabism","Anwar Sadat","Iran"],"https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/154-How-Israel-broke-pan-Arabism--and-what-that-means-for-Iran--with-Dan-Schueftan-e3qhlql"],
       [153, "Where was Netanyahu on 7/10? With Elliot Kaufman", "Wall Street Journal editor Elliot Kaufman joins Haviv to examine the internal rivalries, decision-making, and conduct of Israel's wartime cabinet on and after October 7.", ["Elliot Kaufman", "Benjamin Netanyahu", "October 7 Decision-Making", "War Cabinet"]],
       [152, "Is Israeli society tearing itself apart? With Micah Goodman", "Examines the paradox of pre-election Israel: deep public consensus on core issues alongside polarizing political rhetoric designed to divide tribes.", ["Micah Goodman", "Social Cohesion", "Political Polarization", "Israeli Consensus"], "https://www.patreon.com/AskHavivAnything/posts/152-is-israeli-171885372"],
       [151, "Could the hostages have come home sooner? With Brett McGurk", "Former White House Middle East coordinator Brett McGurk details the secret diplomacy, Rafah showdowns, and Sinwar's obstinacy in his book Brink.", ["Brett McGurk", "Hostage Negotiations", "Yahya Sinwar", "Biden Diplomacy"], "https://www.patreon.com/AskHavivAnything/posts/151-could-have-171585070"],
@@ -525,6 +569,84 @@
     const STORAGE_KEY = "aha_custom_episodes_v1";
     const RSS_URL = "https://anchor.fm/s/100cf5c64/podcast/rss";
     let activeTag = null;
+    let activeCollection = null;
+
+    // ============================================================================
+    // CURATED COLLECTIONS
+    // Hand-picked starting points, in suggested listening order. Episode numbers
+    // that are not (yet) in the index are skipped automatically.
+    // ============================================================================
+    const COLLECTIONS = [
+      { id: "conflict-basics", title: "Start here: the conflict in context",
+        note: "For anyone new to the subject. How Zionism began, who Israeli Jews are, and why two states keep proving so hard.",
+        episodes: [0, 1, 4, 59, 136, 103, 118] },
+      { id: "october-7", title: "October 7, Hamas and the hostages",
+        note: "The roots of the attack, who Hamas is, and the hostages and families who lived through it.",
+        episodes: [31, 80, 5, 49, 58, 151, 153] },
+      { id: "gaza-war", title: "Gaza: the war and the day after",
+        note: "How the war was fought, the hardest accusations against Israel, and what could come after Hamas.",
+        episodes: [3, 38, 77, 32, 35, 134, 142] },
+      { id: "iran-axis", title: "Iran and its proxies",
+        note: "The Islamic Republic from 1979 to today, the axis it built, and how it might be beaten.",
+        episodes: [20, 26, 83, 93, 122, 129, 154, 158] },
+      { id: "antisemitism", title: "Antisemitism and antizionism, explained",
+        note: "Why Jew-hatred keeps returning, where today's antizionism comes from, and how to answer it.",
+        episodes: [52, 138, 64, 61, 37, 82, 123] },
+      { id: "jews-worldwide", title: "Jewish life around the world",
+        note: "American, Canadian, British and European Jewry, and why Israeli and diaspora Jews so often talk past each other.",
+        episodes: [2, 155, 109, 116, 39, 88, 139] },
+      { id: "us-israel", title: "Israel and America",
+        note: "Why America backs Israel, what the aid buys, and the shifting politics in both parties.",
+        episodes: [71, 73, 9, 113, 124, 125] },
+      { id: "israeli-politics", title: "Inside Israeli politics and society",
+        note: "Judicial reform, the Haredi draft, the electoral system and the 2026 election.",
+        episodes: [7, 69, 21, 144, 146, 152, 157] },
+      { id: "jewish-history", title: "Jewish history and the holidays",
+        note: "Stories from Rome to the Warsaw Ghetto, and Haviv's reflections for the Jewish calendar.",
+        episodes: [70, 41, 72, 100, 102, 33, 145] }
+    ];
+
+    // ============================================================================
+    // EPISODE METADATA (episode-meta.json, rebuilt daily from the RSS feed by
+    // scripts/sync-episodes.js): publish date, length in minutes, longer description
+    // ============================================================================
+    let EPISODE_META = {};
+    function loadEpisodeMeta() {
+      fetch("episode-meta.json", { cache: "no-cache" })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && data.episodes) {
+            EPISODE_META = data.episodes;
+            render();
+          }
+        })
+        .catch(() => {}); // Cards still work without dates and details
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso + "T00:00:00Z");
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    }
+
+    function formatLength(minutes) {
+      if (!minutes) return "";
+      if (minutes < 60) return `${minutes} min`;
+      const m = minutes % 60;
+      return m ? `${Math.floor(minutes / 60)}h ${m}m` : `${minutes / 60}h`;
+    }
+
+    // Matches the values of the Length filter
+    function lengthBucket(minutes) {
+      if (!minutes) return null;
+      if (minutes < 30) return "short";
+      if (minutes <= 60) return "medium";
+      return "long";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
 
     function inferMacroCategory(title, tags) {
       const text = (title + " " + tags.join(" ")).toLowerCase();
@@ -563,21 +685,114 @@
         });
       });
 
-      return Array.from(map.values());
+      // Attach date, length and longer description from episode-meta.json when loaded
+      return Array.from(map.values()).map(e => {
+        const meta = EPISODE_META[e.ep];
+        if (!meta) return e;
+        return { ...e, date: meta.date, minutes: meta.minutes, feedLink: meta.link || null, details: meta.details || [] };
+      });
     }
 
     function buildLinks(epObj) {
       const q = encodeURIComponent(`"Ask Haviv Anything" ${epObj.ep} ${epObj.title}`);
       const ytUrl = (epObj.url && epObj.url.includes("youtube.com")) ? epObj.url : `https://www.youtube.com/results?search_query=${q}`;
-      const primaryUrl = epObj.url || `https://www.google.com/search?q=${q}`;
+      // Direct link from the index, else the episode page from the RSS feed, else a search
+      const primaryUrl = epObj.url || epObj.feedLink || `https://www.google.com/search?q=${q}`;
       const substackUrl = `https://www.google.com/search?q=${encodeURIComponent(`site:havivgur.substack.com "${epObj.title}"`)}`;
       return { primaryUrl, ytUrl, substackUrl };
     }
 
+    // Public link for sharing: never a Patreon-only post, since friends may not be patrons
+    function listenLinkFor(item) {
+      const { ytUrl } = buildLinks(item);
+      if (item.url && !item.url.includes("patreon.com")) return item.url;
+      if (item.feedLink) return item.feedLink; // public episode page, playable without an account
+      return ytUrl;
+    }
+
     function formatEpisodeShareText(item) {
-      const { primaryUrl, ytUrl } = buildLinks(item);
-      const listenLink = (item.url && !item.url.includes("patreon.com")) ? primaryUrl : ytUrl;
-      return `🎙️ Ask Haviv Anything — Episode ${item.ep}: ${item.title}\n\n"${item.summary}"\n\nListen here: ${listenLink}`;
+      return `🎙️ Ask Haviv Anything — Episode ${item.ep}: ${item.title}\n\n"${item.summary}"\n\nListen here: ${listenLinkFor(item)}`;
+    }
+
+    // ============================================================================
+    // COLLECTIONS: open, close and share
+    // ============================================================================
+    function collectionEpisodes(collection) {
+      const byEp = new Map(getAllEpisodes().map(e => [e.ep, e]));
+      return collection.episodes.map(n => byEp.get(n)).filter(Boolean);
+    }
+
+    function setCollection(id) {
+      const opening = id && activeCollection !== id;
+      activeCollection = opening ? id : null;
+      if (opening) {
+        // A collection is a fresh starting point, so clear other filters
+        document.getElementById("searchInput").value = "";
+        document.getElementById("categorySelect").value = "ALL";
+        document.getElementById("lengthSelect").value = "ALL";
+        activeTag = null;
+        track("collection_open");
+        tagSession("collections_opened", id);
+      }
+      render();
+      if (opening) document.getElementById("collectionBanner").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function formatCollectionShareText(collection) {
+      const lines = collectionEpisodes(collection).map((item, i) => {
+        const length = item.minutes ? ` (${formatLength(item.minutes)})` : "";
+        return `${i + 1}. Episode ${item.ep}: ${item.title}${length}\n${listenLinkFor(item)}`;
+      });
+      return `🎙️ Ask Haviv Anything: ${collection.title}\n${collection.note}\n\n${lines.join("\n\n")}`;
+    }
+
+    function copyCollectionToShare() {
+      const collection = COLLECTIONS.find(c => c.id === activeCollection);
+      if (!collection) return;
+      track("collection_share_copy");
+      tagSession("collections_shared", collection.id);
+      navigator.clipboard.writeText(formatCollectionShareText(collection));
+      showToast(`Copied the "${collection.title}" collection. Ready to paste into WhatsApp, SMS or email.`);
+    }
+
+    function shareCollectionWhatsApp() {
+      const collection = COLLECTIONS.find(c => c.id === activeCollection);
+      if (!collection) return;
+      track("collection_share_whatsapp");
+      tagSession("collections_shared", collection.id);
+      window.open(`https://wa.me/?text=${encodeURIComponent(formatCollectionShareText(collection))}`, "_blank", "noopener");
+    }
+
+    function scrollCollections(direction) {
+      const list = document.getElementById("collectionsList");
+      list.scrollBy({ left: direction * list.clientWidth * 0.8 });
+    }
+
+    function renderCollections() {
+      const allEps = new Set(getAllEpisodes().map(e => e.ep));
+      const list = document.getElementById("collectionsList");
+      const scrollPos = list.scrollLeft; // re-rendering would otherwise jump the row back to the start
+      list.innerHTML = COLLECTIONS.map(c => {
+        const count = c.episodes.filter(n => allEps.has(n)).length;
+        const isActive = activeCollection === c.id;
+        const cls = isActive
+          ? "bg-amber-500/15 border-amber-400 ring-1 ring-amber-400/60"
+          : "bg-slate-900/70 border-slate-800 hover:border-slate-600 hover:bg-slate-900";
+        return `<button onclick="setCollection('${c.id}')" aria-pressed="${isActive}" class="snap-start shrink-0 w-64 sm:w-72 text-left p-3.5 rounded-xl border transition ${cls}">
+          <span class="block text-sm font-semibold ${isActive ? "text-amber-300" : "text-white"}">${c.title}</span>
+          <span class="block mt-1 text-xs text-slate-400 leading-relaxed">${c.note}</span>
+          <span class="block mt-2 text-[11px] font-medium text-slate-500">${count} episodes</span>
+        </button>`;
+      }).join("");
+      list.scrollLeft = scrollPos;
+
+      const banner = document.getElementById("collectionBanner");
+      const active = COLLECTIONS.find(c => c.id === activeCollection);
+      banner.classList.toggle("hidden", !active);
+      if (active) {
+        document.getElementById("collectionBannerTitle").textContent = active.title;
+        document.getElementById("collectionBannerNote").textContent = active.note;
+      }
     }
 
     function copyEpisodeToShare(epNum) {
@@ -645,33 +860,47 @@
     function resetAllFilters() {
       document.getElementById("searchInput").value = "";
       document.getElementById("categorySelect").value = "ALL";
+      document.getElementById("lengthSelect").value = "ALL";
       document.getElementById("sortSelect").value = "desc";
       activeTag = null;
+      activeCollection = null;
       render();
     }
 
     function render() {
       const allEpisodes = getAllEpisodes();
       renderTopicCloud(allEpisodes);
+      renderCollections();
 
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const clearBtn = document.getElementById("clearSearchBtn");
       clearBtn.classList.toggle("hidden", !query);
 
       const cat = document.getElementById("categorySelect").value;
+      const len = document.getElementById("lengthSelect").value;
       const sortDir = document.getElementById("sortSelect").value;
+      const collection = COLLECTIONS.find(c => c.id === activeCollection);
 
       const filtered = allEpisodes.filter(item => {
+        if (collection && !collection.episodes.includes(item.ep)) return false;
         if (cat !== "ALL" && item.category !== cat) return false;
+        if (len !== "ALL" && lengthBucket(item.minutes) !== len) return false;
         if (activeTag && !item.tags.some(t => t.toLowerCase() === activeTag.toLowerCase())) return false;
         if (query) {
-          const hay = `${item.ep} ${item.title} ${item.summary} ${item.tags.join(" ")} ${item.category}`.toLowerCase();
+          // Also searches the longer episode descriptions, not just titles and tags
+          const details = (item.details || []).join(" ");
+          const hay = `${item.ep} ${item.title} ${item.summary} ${item.tags.join(" ")} ${item.category} ${details}`.toLowerCase();
           return hay.includes(query);
         }
         return true;
       });
 
-      filtered.sort((a, b) => sortDir === "desc" ? b.ep - a.ep : a.ep - b.ep);
+      // Collections keep their suggested listening order; everything else sorts by number
+      if (collection) {
+        filtered.sort((a, b) => collection.episodes.indexOf(a.ep) - collection.episodes.indexOf(b.ep));
+      } else {
+        filtered.sort((a, b) => sortDir === "desc" ? b.ep - a.ep : a.ep - b.ep);
+      }
 
       document.getElementById("visibleCount").textContent = filtered.length;
       document.getElementById("totalCount").textContent = allEpisodes.length;
@@ -696,15 +925,24 @@
           "Jewish History & Philosophy": "bg-cyan-500/10 text-cyan-300 border-cyan-500/30"
         }[item.category] || "bg-slate-800 text-slate-300 border-slate-700";
 
+        // Date and length from episode-meta.json, e.g. "12 Oct 2026 · 1h 2m"
+        const metaLine = [formatDate(item.date), formatLength(item.minutes)].filter(Boolean).join(" · ");
+        // Only offer "More" when the description adds real detail beyond the summary
+        const details = item.details || [];
+        const hasDetails = details.join(" ").length > 160;
+        const position = collection ? collection.episodes.indexOf(item.ep) + 1 : 0;
+
         return `
         <article data-ep="${item.ep}" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition shadow-sm">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                ${position ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-bold">${position} of ${collection.episodes.length}</span>` : ``}
                 <span class="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">EP ${item.ep}</span>
                 <span class="px-2.5 py-0.5 rounded border text-xs font-medium ${badgeColor}">${item.category}</span>
                 ${item.isCustom ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase">New</span>` : ``}
               </div>
+              ${metaLine ? `<span class="text-xs text-slate-500 whitespace-nowrap">${metaLine}</span>` : ``}
             </div>
 
             <h2 class="text-base sm:text-lg font-bold text-white leading-snug mb-2">
@@ -713,7 +951,19 @@
               </a>
             </h2>
 
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">${item.summary}</p>
+            <p class="text-sm text-slate-300 leading-relaxed ${hasDetails ? "mb-2" : "mb-4"}">${item.summary}</p>
+
+            ${hasDetails ? `
+            <details class="episode-details mb-4 group">
+              <summary class="cursor-pointer select-none text-xs font-semibold text-amber-400 hover:text-amber-300 list-none inline-flex items-center gap-1">
+                <span class="group-open:hidden">More about this episode</span><span class="hidden group-open:inline">Show less</span>
+                <svg class="w-3 h-3 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="mt-2 pl-3 border-l-2 border-slate-700 space-y-2 text-sm text-slate-400 leading-relaxed">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">From the official episode notes</p>
+                ${details.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+              </div>
+            </details>` : ``}
           </div>
 
           <div>
@@ -814,7 +1064,8 @@
               const tempDiv = document.createElement("div");
               tempDiv.innerHTML = item.description || "";
               const rawText = (tempDiv.textContent || "").replace(/\s+/g, " ").trim();
-              const sentences = rawText.split(/(?<=[.?!])\s+/).filter(s => !/patreon|substack|buymeacoffee|sponsor|merch/i.test(s));
+              // Same promo filter as scripts/sync-episodes.js (merch, socials, sponsors, ad reads)
+              const sentences = rawText.split(/(?<=[.?!])\s+/).filter(s => !/patreon|substack|buy ?me ?a ?coffee|buymeacoffee|sponsor|\bmerch\b|shop\.askhaviv|shirts|\bmugs?\b|\bhats?\b|instagram|tiktok|email us|technion|ats\.org|musical intro|welcome to our new short-form/i.test(s));
               const summary = sentences.slice(0, 2).join(" ") || "New episode synced from official RSS feed.";
               const entry = [epNum, cleanTitle, summary, ["New Release", "RSS Sync"], item.link || null];
               customList.push(entry);
@@ -826,7 +1077,7 @@
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify(customList));
         render();
-        showToast(addedCount > 0 ? `Synced ${addedCount} new episode(s) from the official RSS feed!` : `Archive is already up to date with the latest RSS feed (#153).`);
+        showToast(addedCount > 0 ? `Synced ${addedCount} new episode(s) from the official RSS feed!` : `Archive is already up to date with the latest RSS feed.`);
       } catch (err) {
         showToast("RSS auto-sync requires an active internet connection. Use '+ Add / Export Episode' to add manually.");
       } finally {
@@ -901,8 +1152,22 @@
       track(`sort_${e.target.value}`);
     });
 
-    // Initial load
+    document.getElementById("lengthSelect").addEventListener("change", e => {
+      if (e.target.value === "ALL") return;
+      track(`length_${e.target.value}`);
+    });
+
+    // "More about this episode" opened (toggle does not bubble, so listen in capture phase)
+    document.getElementById("episodesGrid").addEventListener("toggle", e => {
+      if (!e.target.open || !e.target.classList.contains("episode-details")) return;
+      const card = e.target.closest("article[data-ep]");
+      track("details_open");
+      if (card) tagSession("details_opened", card.dataset.ep);
+    }, true);
+
+    // Initial load: render immediately, then again once dates and details arrive
     render();
+    loadEpisodeMeta();
   </script>
 </body>
 </html>
