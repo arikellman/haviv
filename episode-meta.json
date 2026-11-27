@@ -1,6 +1,6 @@
 {
  "source": "https://anchor.fm/s/100cf5c64/podcast/rss",
- "episode_count": 159,
+ "episode_count": 163,
  "episodes": {
   "0": {
    "date": "2025-02-05",
@@ -1520,6 +1520,49 @@
     "Presenter and editor: Haviv Gur",
     "Operations: Nadav Singerman"
    ]
+  },
+  "159": {
+   "date": "2026-11-07",
+   "minutes": 59,
+   "link": "https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/159-How-bad-were-the-midterms-for-Israel--With-Michael-Moynihan-e3rvecp",
+   "details": [
+    "Tuesday’s midterms in the US delivered a political earthquake, handing the Democratic Party a landslide victory and control of both the House and the Senate. Journalist and podcaster Michael Moynihan joins the pod to break down why the MAGA coalition collapsed across nearly every demographic, from tariff pain and gas prices to voter exhaustion with White House \"fan service\" and perceived corruption.",
+    "We also dig into what the Israeli press is getting wrong about the results. While headlines in Israel fixate on a handful of far-left, anti-Israel primary winners, the actual American wave was driven by centrist \"Blue Dog\" Democrats and pragmatic voters who simultaneously backed conservative ballot measures like voter ID. We look at why US strategic ties with Israel will probably prove sturdier than the panic suggests, why blaming Israel for American grocery prices is a great way to do nothing about the problem of high grocery prices, and how the outcome of Israel’s own political crisis could reshape the relationship with Washington."
+   ]
+  },
+  "160": {
+   "date": "2026-11-10",
+   "minutes": 56,
+   "link": "https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/160-Eisenkots-impossible-trap--the-case-for-a-unity-government--with-Micah-Goodman-e3s5kdh",
+   "details": [
+    "Israel voted, and nobody won. Gadi Eisenkot gets the first shot at forming a government, and there’s no easy path to one.",
+    "Micah Goodman returns to the podcast with an argument the anti-Bibi camp won’t want to hear: the only way out is a unity government with Netanyahu. Bibi gives up Ben Gvir and the Haredi parties, the opposition gives up replacing him, and Israel gets a government with enough domestic legitimacy to put down the growing chaos at home and turn its battlefield wins into regional normalization. He gives it a 40% chance.",
+    "Haviv gives it zero. After “no tricks, no shticks” in 2020, what could Netanyahu promise the other side that anyone would believe? And Israel’s tradition, after all, is to crash first and rebuild after.",
+    "Producer and editor: Rachel Gur",
+    "Presenter and editor: Haviv Gur",
+    "Operations: Nadav Singerman"
+   ]
+  },
+  "161": {
+   "date": "2026-11-17",
+   "minutes": 84,
+   "link": "https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/161-Who-speaks-for-American-Muslims--With-Anila-Ali-e3shjs7",
+   "details": [
+    "Pakistani-American schoolteacher and activist Anila Ali, a two-time Democratic convention delegate, left Saudi Arabia and Pakistan so her daughter could have the freedoms of America. She has been an advocate for women and for her Muslim community for decades. Now she’s increasingly concerned about puritanical and intolerant ideas entering the mainstream of the Muslim American community, especially since October 7.",
+    "When she spoke up about these concerns, she paid a steep cost in the community: threats, resignations from her organization, friends who walked away. But she insists her moderate Islam is still the majority in the American Muslim community, a majority kept silent by self-policing of speech, by indoctrination, by vast amounts of foreign money.",
+    "She joins Haviv to discuss the price of speaking out, the struggle over American Muslim identity, and why she refuses to give up on Muslim-Jewish solidarity."
+   ]
+  },
+  "162": {
+   "date": "2026-11-24",
+   "minutes": 100,
+   "link": "https://podcasters.spotify.com/pod/show/ask-haviv-anything/episodes/162-Is-America-still-exceptional--Our-first-live-event-on-the-future-of-American-Jews--with-Noam-Dworman-e3suoff",
+   "details": [
+    "For generations, America gave Jews an unprecedented gift: a place where belonging was not only possible, it was easy. It was the comfortable default.",
+    "Is that promise beginning to unravel?",
+    "In our first-ever live event, recorded at the world-famous Comedy Cellar in New York, Noam Dworman presses Haviv on his optimism about America’s Jewish future. What should we make of growing antisemitism on left and right? What made America an exception to Jewish history, and can that exception survive an age of algorithms and identity politics? We also confront head-on a great failure of American Jewish life: the institutions spending fortunes fighting hatred without really understanding it, and the billions spent on Jewish education while a new generation of Jews grows up lacking a compelling reason to be Jewish.",
+    "It's a conversation about fear, about belonging, and about finding answers in the stories we have forgotten to teach."
+   ]
   }
  },
  "bonus": [
@@ -1589,6 +1632,30 @@
   }
  ],
  "collabs": [
+  {
+   "id": "yt-7MBIEwZN79w",
+   "show": "Being Jewish with Jonah Platt",
+   "title": "American Jews & Israeli Jews: Why We Don’t Understand Each Other! Haviv Rettig Gur",
+   "date": "2026-11-24",
+   "minutes": null,
+   "url": "https://www.youtube.com/watch?v=7MBIEwZN79w",
+   "summary": "Times of Israel senior analyst Haviv Rettig Gur joins us this week on Being Jewish with Jonah Platt to explain why Israeli Jews and American Jews don't understand each other, and why he says Israel never showed up to the information war being fought against it.",
+   "tags": [
+    "US-Israel Relations"
+   ]
+  },
+  {
+   "id": "yt-rZ1hgulOMFY",
+   "show": "The Brink",
+   "title": "The battle for the soul of Israel… and Britain | The Brink x Haviv Rettig Gur",
+   "date": "2026-11-03",
+   "minutes": null,
+   "url": "https://www.youtube.com/watch?v=rZ1hgulOMFY",
+   "summary": "In this special live episode of The Brink, Andrew and Jake join Israeli journalist and political analyst Haviv Rettig Gur in Jerusalem for a joint podcast to explore the future of Israel, the state of Britain, and the growing challenges facing Western democracy.",
+   "tags": [
+    "Israeli History & Politics"
+   ]
+  },
   {
    "id": "yt-chuJEHv6LQU",
    "show": "Breakfast Club Power 105.1 FM",
